@@ -18,6 +18,34 @@ Run the installer as your desktop user while signed in to GNOME. Sign out and ba
 
 History, images, and snippets are stored locally in `${XDG_DATA_HOME:-$HOME/.local/share}/clipboard-gnome` with user-only permissions. Files are unencrypted. Clipboard changes are ignored while the session is locked and when the source marks the clipboard with a recognized password-manager hint.
 
+## Troubleshooting
+
+### Super+V types a lowercase v or does nothing
+
+Open a terminal in your GNOME desktop session and check both the master switch and Clipboard GNOME itself.
+
+```sh
+gsettings get org.gnome.shell disable-user-extensions
+gnome-extensions info clipboard-gnome@dhruv456
+```
+
+The first command reports whether user extensions are **disabled**. A result of `true` means the master switch is off. To turn it on, run the following command. This also allows other enabled user extensions to run.
+
+```sh
+gsettings set org.gnome.shell disable-user-extensions false
+```
+
+If Clipboard GNOME is installed but inactive, enable it and check its status again.
+
+```sh
+gnome-extensions enable clipboard-gnome@dhruv456
+gnome-extensions info clipboard-gnome@dhruv456
+```
+
+Look for `Enabled: Yes` and `State: ACTIVE`. Copy a short piece of text and press **Super+V** (Windows key + V). If GNOME cannot find the extension after a fresh install, sign out and back in, then repeat the status check.
+
+You can also open the **Extensions** app and turn on both the master switch and **Clipboard GNOME**. To see which other extensions are installed and whether each is active, run `gnome-extensions list --details`.
+
 ## Uninstall
 
 ```sh
