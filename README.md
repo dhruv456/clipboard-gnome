@@ -12,7 +12,7 @@ Run the installer as your desktop user while signed in to GNOME. Sign out and ba
 
 - **History** keeps up to 10 distinct items, including pins. Use the star button to keep a text or image entry when older entries are dropped. If all 10 slots are pinned, unpin or delete an item to make room. **Clear recent** removes unpinned entries.
 - **Snippets** keeps named reusable text, such as phone numbers, email addresses, or message templates, outside the history limit. Enter a snippet with **New snippet**, or use the plus button on a text entry in History. Both tabs are searchable.
-- Use **↑/↓** in the search field to select an item and **Enter** to paste. You can also click an item. Use the copy icon or **Shift+Enter** to copy without pasting. Press **Esc** or **Super+V** to close the picker.
+- Use **↑/↓** in the search field to select an item and **Enter** to paste. You can also click an item. Use the copy icon or **Shift+Enter** to copy without pasting. Click outside the picker, or press **Esc** or **Super+V**, to close it.
 - For automatic paste, keep the original app focused. If the picker cannot safely send the shortcut, the item remains on the clipboard. Paste it using the destination app's shortcut. Known terminals receive **Ctrl+Shift+V** and other apps receive **Ctrl+V**.
 - Copy plain text up to 256 KiB or PNG, JPEG, and WebP images up to 16 MiB. The destination app must support pasting the format. Clipboard capture starts when the extension loads.
 

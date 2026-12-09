@@ -298,6 +298,15 @@ class ClipboardGnomePicker extends ModalDialog.ModalDialog {
     }
 
     vfunc_captured_event(event) {
+        if (event.type() === Clutter.EventType.BUTTON_PRESS && event.get_button() === 1) {
+            // The modal grab covers the screen. Hit-test the visible panel, including its padding.
+            const panel = this.contentLayout.get_parent();
+            const [valid, x, y] = panel.transform_stage_point(...event.get_coords());
+            if (valid && (x < 0 || y < 0 || x >= panel.width || y >= panel.height)) {
+                this.close();
+                return Clutter.EVENT_STOP;
+            }
+        }
         if (event.type() !== Clutter.EventType.KEY_PRESS)
             return super.vfunc_captured_event(event);
 
