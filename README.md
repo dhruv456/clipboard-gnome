@@ -1,4 +1,4 @@
-# Clipboard GNOME
+# clipboard-gnome-ng
 
 A clipboard history and snippet picker for Ubuntu 26.04 with GNOME Shell 50 on Wayland.
 
@@ -22,11 +22,11 @@ History, images, and snippets are stored locally in `${XDG_DATA_HOME:-$HOME/.loc
 
 ### Super+V types a lowercase v or does nothing
 
-Open a terminal in your GNOME desktop session and check both the master switch and Clipboard GNOME itself.
+Open a terminal in your GNOME desktop session and check both the master switch and clipboard-gnome-ng itself.
 
 ```sh
 gsettings get org.gnome.shell disable-user-extensions
-gnome-extensions info clipboard-gnome@dhruv456
+gnome-extensions info clipboard-gnome-ng
 ```
 
 The first command reports whether user extensions are **disabled**. A result of `true` means the master switch is off. To turn it on, run the following command. This also allows other enabled user extensions to run.
@@ -35,16 +35,16 @@ The first command reports whether user extensions are **disabled**. A result of 
 gsettings set org.gnome.shell disable-user-extensions false
 ```
 
-If Clipboard GNOME is installed but inactive, enable it and check its status again.
+If clipboard-gnome-ng is installed but inactive, enable it and check its status again.
 
 ```sh
-gnome-extensions enable clipboard-gnome@dhruv456
-gnome-extensions info clipboard-gnome@dhruv456
+gnome-extensions enable clipboard-gnome-ng
+gnome-extensions info clipboard-gnome-ng
 ```
 
 Look for `Enabled: Yes` and `State: ACTIVE`. Copy a short piece of text and press **Super+V** (Windows key + V). If GNOME cannot find the extension after a fresh install, sign out and back in, then repeat the status check.
 
-You can also open the **Extensions** app and turn on both the master switch and **Clipboard GNOME**. To see which other extensions are installed and whether each is active, run `gnome-extensions list --details`.
+You can also open the **Extensions** app and turn on both the master switch and **clipboard-gnome-ng**. To see which other extensions are installed and whether each is active, run `gnome-extensions list --details`.
 
 ## Uninstall
 

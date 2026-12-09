@@ -4,7 +4,7 @@
           path="/org/gnome/shell/extensions/clipboard-gnome/">
     <key name="clipboard-gnome-open" type="as">
       <default>['&lt;Super&gt;v']</default>
-      <summary>Open Clipboard GNOME</summary>
+      <summary>Open clipboard-gnome-ng</summary>
     </key>
   </schema>
 </schemalist>

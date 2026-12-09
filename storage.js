@@ -43,7 +43,7 @@ function removeFile(file) {
         file.delete(null);
     } catch (error) {
         if (!error.matches(Gio.IOErrorEnum, Gio.IOErrorEnum.NOT_FOUND))
-            console.warn(`Clipboard GNOME could not remove an unused image: ${error.message}`);
+            console.warn(`clipboard-gnome-ng could not remove an unused image: ${error.message}`);
     }
 }
 

@@ -7,7 +7,7 @@ if (( EUID == 0 )); then
 fi
 
 root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
-uuid=clipboard-gnome@dhruv456
+uuid=clipboard-gnome-ng
 case "${1:-}" in
     --uninstall)
         gjs -m "$root/manage-shortcut.js" disable
@@ -22,12 +22,12 @@ case "${1:-}" in
                 fi
             fi
         fi
-        echo 'Clipboard GNOME removed. Saved items are still on this computer.'
+        echo 'clipboard-gnome-ng removed. Saved items are still on this computer.'
         ;;
     '')
         case "$(gnome-shell --version)" in
             'GNOME Shell 50'|'GNOME Shell 50.'*) ;;
-            *) echo 'Clipboard GNOME requires GNOME Shell 50.' >&2; exit 1 ;;
+            *) echo 'clipboard-gnome-ng requires GNOME Shell 50.' >&2; exit 1 ;;
         esac
         package=$(mktemp -d)
         trap 'rm -rf -- "$package"' EXIT
@@ -35,7 +35,11 @@ case "${1:-}" in
             --extra-source=selection.js --extra-source=storage.js "$root"
         gnome-extensions install --force "$package/$uuid.shell-extension.zip"
         gjs -m "$root/manage-shortcut.js" enable
-        echo 'Clipboard GNOME installed. Sign out and back in to load it, then press Super+V.'
+        legacy=clipboard-gnome@dhruv456
+        if [[ -d "${XDG_DATA_HOME:-$HOME/.local/share}/gnome-shell/extensions/$legacy" ]]; then
+            gnome-extensions uninstall "$legacy"
+        fi
+        echo 'clipboard-gnome-ng installed. Sign out and back in to load it, then press Super+V.'
         ;;
     *)
         echo "Usage: $0 [--uninstall]" >&2

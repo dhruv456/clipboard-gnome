@@ -55,7 +55,7 @@ export class ClipboardSelection {
                         this.onCapture(image ?? TEXT_MIME, bytes);
                 } catch (error) {
                     if (!pending.is_cancelled())
-                        console.warn(`Clipboard GNOME skipped a clipboard entry: ${error.message}`);
+                        console.warn(`clipboard-gnome-ng skipped a clipboard entry: ${error.message}`);
                 } finally {
                     if (this.pending === pending)
                         this.pending = null;

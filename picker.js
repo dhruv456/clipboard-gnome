@@ -245,7 +245,7 @@ class ClipboardGnomePicker extends ModalDialog.ModalDialog {
             this.refresh();
         } catch (error) {
             this.footer.add_child(label('Could not save changes', 'clipboard-gnome-error'));
-            console.warn(`Clipboard GNOME could not save changes: ${error.message}`);
+            console.warn(`clipboard-gnome-ng could not save changes: ${error.message}`);
         }
         focus.grab_key_focus();
     }

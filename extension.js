@@ -50,7 +50,7 @@ export default class ClipboardGnomeExtension extends Extension {
                 Meta.KeyBindingFlags.IGNORE_AUTOREPEAT, Shell.ActionMode.NORMAL,
                 () => this._toggle());
             if (this.binding === Meta.KeyBindingAction.NONE)
-                throw new Error('Could not register the Clipboard GNOME shortcut');
+                throw new Error('Could not register the clipboard-gnome-ng shortcut');
         } catch (error) {
             this.disable();
             throw error;
@@ -102,7 +102,7 @@ export default class ClipboardGnomeExtension extends Extension {
         try {
             source = this.clipboard.set(entry.mime ?? TEXT_MIME, this.store.payload(entry));
         } catch (error) {
-            Main.notify('Clipboard GNOME', `Could not load the item: ${error.message}`);
+            Main.notify('clipboard-gnome-ng', `Could not load the item: ${error.message}`);
             return;
         }
         this.picker.close();
@@ -144,7 +144,7 @@ export default class ClipboardGnomeExtension extends Extension {
                 else
                     this._manualPaste();
             } catch (error) {
-                console.warn(`Clipboard GNOME could not send the paste shortcut: ${error.message}`);
+                console.warn(`clipboard-gnome-ng could not send the paste shortcut: ${error.message}`);
                 this._manualPaste();
             }
             return GLib.SOURCE_REMOVE;
@@ -182,6 +182,6 @@ export default class ClipboardGnomeExtension extends Extension {
     }
 
     _manualPaste() {
-        Main.notify('Clipboard GNOME', 'Item copied. Use your app’s paste shortcut to insert it.');
+        Main.notify('clipboard-gnome-ng', 'Item copied. Use your app’s paste shortcut to insert it.');
     }
 }

@@ -1,6 +1,6 @@
 {
-  "uuid": "clipboard-gnome@dhruv456",
-  "name": "Clipboard GNOME",
+  "uuid": "clipboard-gnome-ng",
+  "name": "clipboard-gnome-ng",
   "description": "Clipboard history, pinned items, and reusable text snippets",
   "shell-version": ["50"],
   "settings-schema": "org.gnome.shell.extensions.clipboard-gnome",

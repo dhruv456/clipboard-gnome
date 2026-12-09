@@ -1,7 +1,7 @@
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 
-const uuid = 'clipboard-gnome@dhruv456';
+const uuid = 'clipboard-gnome-ng';
 const shell = new Gio.Settings({schema_id: 'org.gnome.shell'});
 const shortcuts = new Gio.Settings({schema_id: 'org.gnome.shell.keybindings'});
 const key = 'toggle-message-tray';
