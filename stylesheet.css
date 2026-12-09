@@ -1,0 +1,105 @@
+.clipboard-gnome-dialog {
+    padding: 20px;
+}
+
+.clipboard-gnome-root {
+    width: 500px;
+    spacing: 14px;
+}
+
+.clipboard-gnome-header,
+.clipboard-gnome-footer,
+.clipboard-gnome-tabs,
+.clipboard-gnome-item-content {
+    spacing: 8px;
+}
+
+.clipboard-gnome-title {
+    font-size: 18pt;
+    font-weight: bold;
+}
+
+.clipboard-gnome-body,
+.clipboard-gnome-list {
+    spacing: 6px;
+}
+
+.clipboard-gnome-scroll {
+    min-height: 90px;
+    max-height: 330px;
+}
+
+.clipboard-gnome-section {
+    font-weight: bold;
+    padding: 7px 8px 2px;
+}
+
+.clipboard-gnome-empty {
+    padding: 24px 8px;
+}
+
+.clipboard-gnome-row {
+    spacing: 2px;
+    border-radius: 8px;
+    padding: 2px 5px;
+    background-color: rgba(127, 127, 127, 0.11);
+}
+
+.clipboard-gnome-row:selected,
+.clipboard-gnome-button:selected {
+    background-color: rgba(127, 127, 127, 0.32);
+}
+
+.clipboard-gnome-button,
+.clipboard-gnome-icon,
+.clipboard-gnome-item-button {
+    border-radius: 6px;
+    padding: 7px 9px;
+}
+
+.clipboard-gnome-button {
+    background-color: rgba(127, 127, 127, 0.16);
+}
+
+.clipboard-gnome-button:disabled {
+    opacity: 0.45;
+}
+
+.clipboard-gnome-button:hover,
+.clipboard-gnome-button:focus,
+.clipboard-gnome-icon:hover,
+.clipboard-gnome-icon:focus,
+.clipboard-gnome-item-button:hover,
+.clipboard-gnome-item-button:focus {
+    background-color: rgba(127, 127, 127, 0.3);
+}
+
+.clipboard-gnome-item-button {
+    text-align: left;
+}
+
+.clipboard-gnome-secondary {
+    font-size: 9pt;
+    opacity: 0.8;
+}
+
+.clipboard-gnome-thumbnail {
+    border-radius: 4px;
+    background-color: rgba(127, 127, 127, 0.22);
+}
+
+.clipboard-gnome-footer {
+    padding-top: 5px;
+}
+
+.clipboard-gnome-editor-scroll {
+    max-height: 190px;
+}
+
+.clipboard-gnome-editor-text {
+    min-height: 100px;
+}
+
+.clipboard-gnome-error {
+    color: #f08080;
+}

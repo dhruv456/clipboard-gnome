@@ -1,2 +1,35 @@
-# clipboard-gnome
-gnome clipboard for fast pasting
+# Clipboard GNOME
+
+A clipboard history and snippet picker for Ubuntu 26.04 with GNOME Shell 50 on Wayland.
+
+```sh
+./install.sh
+```
+
+Run the installer as your desktop user while signed in to GNOME. Sign out and back in, then press **Super+V**. The installer moves GNOME's notification shortcut off **Super+V**. **Super+M** can still open notifications on a default Ubuntu setup.
+
+## Using the picker
+
+- **History** keeps up to 10 distinct items, including pins. Use the star button to keep a text or image entry when older entries are dropped. If all 10 slots are pinned, unpin or delete an item to make room. **Clear recent** removes unpinned entries.
+- **Snippets** keeps named reusable text, such as phone numbers, email addresses, or message templates, outside the history limit. Enter a snippet with **New snippet**, or use the plus button on a text entry in History. Both tabs are searchable.
+- Use **↑/↓** in the search field to select an item and **Enter** to paste. You can also click an item. Use the copy icon or **Shift+Enter** to copy without pasting. Press **Esc** or **Super+V** to close the picker.
+- For automatic paste, keep the original app focused. If the picker cannot safely send the shortcut, the item remains on the clipboard. Paste it using the destination app's shortcut. Known terminals receive **Ctrl+Shift+V** and other apps receive **Ctrl+V**.
+- Copy plain text up to 256 KiB or PNG, JPEG, and WebP images up to 16 MiB. The destination app must support pasting the format. Clipboard capture starts when the extension loads.
+
+History, images, and snippets are stored locally in `${XDG_DATA_HOME:-$HOME/.local/share}/clipboard-gnome` with user-only permissions. Files are unencrypted. Clipboard changes are ignored while the session is locked and when the source marks the clipboard with a recognized password-manager hint.
+
+## Uninstall
+
+```sh
+./install.sh --uninstall
+```
+
+This restores the original **Super+V** notification binding if the installer displaced it. Uninstall leaves saved history and snippets in the local data directory for a future install.
+
+## Development checks
+
+```sh
+gjs -m tests/store.test.js
+glib-compile-schemas --strict --dry-run schemas
+bash -n install.sh
+```

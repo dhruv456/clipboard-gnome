@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.clipboard-gnome"
+          path="/org/gnome/shell/extensions/clipboard-gnome/">
+    <key name="clipboard-gnome-open" type="as">
+      <default>['&lt;Super&gt;v']</default>
+      <summary>Open Clipboard GNOME</summary>
+    </key>
+  </schema>
+</schemalist>
