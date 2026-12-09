@@ -77,8 +77,10 @@ function setEnabled(enabled) {
     const disabledIds = shell.get_strv('disabled-extensions');
     if (enabled && disabledIds.includes(uuid))
         writeSettings(shell, 'disabled-extensions', disabledIds.filter(id => id !== uuid));
-    if (enabled && !enabledIds.includes(uuid))
-        writeSettings(shell, 'enabled-extensions', [...enabledIds, uuid]);
+    if (enabled && (!enabledIds.includes(uuid) || enabledIds.includes('clipboard-gnome@dhruv456'))) {
+        const migrated = enabledIds.filter(id => id !== 'clipboard-gnome@dhruv456' && id !== uuid);
+        writeSettings(shell, 'enabled-extensions', [...migrated, uuid]);
+    }
     if (!enabled && enabledIds.includes(uuid))
         writeSettings(shell, 'enabled-extensions', enabledIds.filter(id => id !== uuid));
 }
