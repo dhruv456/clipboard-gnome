@@ -5,7 +5,12 @@ import St from 'gi://St';
 
 import * as ModalDialog from 'resource:///org/gnome/shell/ui/modalDialog.js';
 
+import {searchEmoji} from './emoji.js';
 import {HISTORY_LIMIT} from './storage.js';
+
+const EMOJI_COLUMNS = 10;
+const PAGE_SIZE = EMOJI_COLUMNS * 5;
+const TABS = ['history', 'snippets', 'emoji'];
 
 function button(label, action, style = 'clipboard-gnome-button') {
     const actor = new St.Button({label, style_class: style, can_focus: true});
@@ -70,10 +75,13 @@ class ClipboardGnomePicker extends ModalDialog.ModalDialog {
         this.index = -1;
 
         const tabs = new St.BoxLayout({style_class: 'clipboard-gnome-tabs'});
-        this.historyTab = button('History', () => this._setTab('history'));
-        this.snippetsTab = button('Snippets', () => this._setTab('snippets'));
-        tabs.add_child(this.historyTab);
-        tabs.add_child(this.snippetsTab);
+        this.tabs = new Map();
+        for (const tab of TABS) {
+            const title = tab[0].toUpperCase() + tab.slice(1);
+            const control = button(title, () => this._setTab(tab));
+            this.tabs.set(tab, control);
+            tabs.add_child(control);
+        }
         this.body.add_child(tabs);
 
         this.search = new St.Entry({
@@ -115,12 +123,22 @@ class ClipboardGnomePicker extends ModalDialog.ModalDialog {
         this.index = -1;
         clear(this.list);
         clear(this.footer);
-        this.historyTab.remove_style_pseudo_class('selected');
-        this.snippetsTab.remove_style_pseudo_class('selected');
-        const activeTab = this.tab === 'history' ? this.historyTab : this.snippetsTab;
-        activeTab.add_style_pseudo_class('selected');
+        for (const control of this.tabs.values())
+            control.remove_style_pseudo_class('selected');
+        this.tabs.get(this.tab).add_style_pseudo_class('selected');
+        this.search.hint_text = this.tab === 'emoji' ? 'Search emoji by name' : 'Search clipboard';
 
         const query = this.search.get_text();
+        if (this.tab === 'emoji') {
+            try {
+                this.matches = searchEmoji(query);
+                this._emojiPage(0);
+            } catch (error) {
+                this.list.add_child(label('Could not load GNOME emoji', 'clipboard-gnome-error'));
+                console.warn(error.message);
+            }
+            return;
+        }
         if (this.tab === 'history') {
             const normalized = query.trim().toLowerCase();
             const entries = this.store.history.filter(entry => this._matches(entry, normalized));
@@ -149,6 +167,65 @@ class ClipboardGnomePicker extends ModalDialog.ModalDialog {
 
         const previous = this.rows.findIndex(row => row.entry.id === active);
         this._select(Math.max(previous, 0), false);
+    }
+
+    _emojiPage(page) {
+        this.page = page;
+        this.rows = [];
+        this.index = -1;
+        clear(this.list);
+        clear(this.footer);
+        if (!this.matches.length) {
+            this.list.add_child(label('No matching emoji', 'clipboard-gnome-empty'));
+            return;
+        }
+
+        const start = page * PAGE_SIZE;
+        let line;
+        for (const entry of this.matches.slice(start, start + PAGE_SIZE)) {
+            if (this.rows.length % EMOJI_COLUMNS === 0) {
+                line = new St.BoxLayout();
+                this.list.add_child(line);
+            }
+            const cell = button(entry.text, () => this.useEntry(entry, false), 'clipboard-gnome-emoji');
+            cell.accessible_name = entry.name;
+            cell.connect('notify::hover', () => {
+                if (cell.hover)
+                    this.emojiName.set_text(entry.name);
+                else if (this.rows[this.index])
+                    this.emojiName.set_text(this.rows[this.index].entry.name);
+            });
+            line.add_child(cell);
+            this.rows.push({entry, row: cell, line});
+        }
+
+        this.emojiName = new St.Label({x_expand: true, y_align: Clutter.ActorAlign.CENTER});
+        this.emojiName.clutter_text.ellipsize = Pango.EllipsizeMode.END;
+        this.footer.add_child(this.emojiName);
+        this.footer.add_child(iconButton('edit-copy-symbolic', 'Copy selected emoji',
+            () => this.useEntry(this.rows[this.index].entry, true)));
+        const pages = Math.ceil(this.matches.length / PAGE_SIZE);
+        if (pages > 1) {
+            const previous = iconButton('go-previous-symbolic', 'Previous page', () => this._pageBy(-1));
+            const next = iconButton('go-next-symbolic', 'Next page', () => this._pageBy(1));
+            previous.reactive = previous.can_focus = page > 0;
+            next.reactive = next.can_focus = page < pages - 1;
+            this.footer.add_child(previous);
+            this.footer.add_child(new St.Label({
+                text: `${page + 1} / ${pages}`, y_align: Clutter.ActorAlign.CENTER,
+            }));
+            this.footer.add_child(next);
+        }
+        this._select(0, false);
+        this.scroll.get_vadjustment().value = 0;
+    }
+
+    _pageBy(delta) {
+        const page = this.page + delta;
+        if (page >= 0 && page * PAGE_SIZE < this.matches.length) {
+            this._emojiPage(page);
+            this.search.clutter_text.grab_key_focus();
+        }
     }
 
     _matches(entry, query) {
@@ -231,10 +308,12 @@ class ClipboardGnomePicker extends ModalDialog.ModalDialog {
 
         this.rows[this.index]?.row.remove_style_pseudo_class('selected');
         this.index = index;
-        const {row} = this.rows[index];
+        const {row, line, entry} = this.rows[index];
+        if (line)
+            this.emojiName.set_text(entry.name);
         row.add_style_pseudo_class('selected');
         if (scroll) {
-            const {y1, y2} = row.get_allocation_box();
+            const {y1, y2} = (line ?? row).get_allocation_box();
             this.scroll.get_vadjustment().clamp_page(y1, y2);
         }
     }
@@ -324,7 +403,25 @@ class ClipboardGnomePicker extends ModalDialog.ModalDialog {
                 this.close();
             return Clutter.EVENT_STOP;
         }
+        if (!this.editing && key === Clutter.KEY_Tab && modifiers & Clutter.ModifierType.CONTROL_MASK) {
+            this._setTab(TABS[(TABS.indexOf(this.tab) + 1) % TABS.length]);
+            return Clutter.EVENT_STOP;
+        }
         if (!this.editing && global.stage.key_focus === this.search.clutter_text) {
+            if (this.tab === 'emoji') {
+                if (key === Clutter.KEY_Page_Down || key === Clutter.KEY_Page_Up) {
+                    this._pageBy(key === Clutter.KEY_Page_Down ? 1 : -1);
+                    return Clutter.EVENT_STOP;
+                }
+                const moves = new Map([
+                    [Clutter.KEY_Left, -1], [Clutter.KEY_Right, 1],
+                    [Clutter.KEY_Up, -EMOJI_COLUMNS], [Clutter.KEY_Down, EMOJI_COLUMNS],
+                ]);
+                if (moves.has(key) && this.rows.length) {
+                    this._select(this.index + moves.get(key));
+                    return Clutter.EVENT_STOP;
+                }
+            }
             if (key === Clutter.KEY_Down || key === Clutter.KEY_Up) {
                 this._select(this.index + (key === Clutter.KEY_Down ? 1 : -1));
                 return Clutter.EVENT_STOP;

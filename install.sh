@@ -31,7 +31,7 @@ case "${1:-}" in
         esac
         package=$(mktemp -d)
         trap 'rm -rf -- "$package"' EXIT
-        gnome-extensions pack --out-dir="$package" --extra-source=picker.js \
+        gnome-extensions pack --out-dir="$package" --extra-source=emoji.js --extra-source=picker.js \
             --extra-source=selection.js --extra-source=storage.js "$root"
         gnome-extensions install --force "$package/$uuid.shell-extension.zip"
         gjs -m "$root/manage-shortcut.js" enable

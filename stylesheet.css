@@ -103,3 +103,19 @@
 .clipboard-gnome-error {
     color: #f08080;
 }
+
+.clipboard-gnome-emoji {
+    width: 48px;
+    height: 46px;
+    font-size: 22px;
+    border-radius: 8px;
+}
+
+.clipboard-gnome-emoji:selected,
+.clipboard-gnome-emoji:focus {
+    background-color: rgba(127, 127, 127, 0.35);
+}
+
+.clipboard-gnome-emoji:hover {
+    background-color: rgba(127, 127, 127, 0.22);
+}
